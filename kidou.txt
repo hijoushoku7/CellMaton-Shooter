@@ -1,0 +1,9 @@
+arm-none-eabi-gcc -S shooter.c
+arm-none-eabi-as -o shooter.o shooter.s
+arm-none-eabi-ld -Ttext 0x02000000 -o shooter.out shooter.o
+arm-none-eabi-objcopy -O binary shooter.out shooter.bin
+
+arm-none-eabi-gcc -S dots9.c
+arm-none-eabi-as -o dots9.o dots9.s
+arm-none-eabi-ld -Ttext 0x02000000 -o dots9.out dots9.o
+arm-none-eabi-objcopy -O binary dots9.out dots9.bin
